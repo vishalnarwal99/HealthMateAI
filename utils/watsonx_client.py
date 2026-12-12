@@ -1,34 +1,36 @@
-from dotenv import load_dotenv
-import os
-from ibm_watsonx_ai.credentials import Credentials
-from ibm_watsonx_ai.foundation_models.schema import TextGenParameters
-from ibm_watsonx_ai.foundation_models import ModelInference
-
-load_dotenv()
-
-API_KEY = os.getenv("API_KEY")
-PROJECT_ID = os.getenv("PROJECT_ID")
-URL = os.getenv("URL")
-MODEL_ID = "ibm/granite-3-8b-instruct"
-
-credentials = Credentials(
-    api_key=API_KEY,
-    url=URL
+from utils.llm_provider import (
+    LLMConfig,
+    PROVIDER_META,
+    ProviderError,
+    detect_default_config,
+    generate_text,
+    get_active_config,
+    get_runtime_mode,
+    is_demo_mode,
+    list_ollama_models,
+    pop_fallback_notice,
+    set_active_config,
+    test_connection,
 )
 
-parameters = TextGenParameters(
-    decoding_method="greedy",
-    temperature=0.2,
-    max_new_tokens=512
-)
-
-model = ModelInference(
-    model_id=MODEL_ID,
-    project_id=PROJECT_ID,
-    credentials=credentials,
-    params=parameters
-)
 
 def generate(prompt: str) -> str:
-    response = model.generate_text(prompt)
-    return response
+    """Backwards-compatible entry point used by all agents and main.py."""
+    return generate_text(prompt)
+
+
+__all__ = [
+    "LLMConfig",
+    "PROVIDER_META",
+    "ProviderError",
+    "detect_default_config",
+    "generate",
+    "generate_text",
+    "get_active_config",
+    "get_runtime_mode",
+    "is_demo_mode",
+    "list_ollama_models",
+    "pop_fallback_notice",
+    "set_active_config",
+    "test_connection",
+]
