@@ -1,14 +1,11 @@
 import json
+from utils.logger import load_logs
 from utils.watsonx_client import generate
 
-LOG_FILE = "data/user_logs.json"
 
 def read_logs():
-    try:
-        with open(LOG_FILE, "r") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return []
+    return load_logs()
+
 
 def run_reflector(symptoms: str, diagnosis: str, feedback: str) -> str:
     logs = read_logs()

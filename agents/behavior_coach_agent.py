@@ -1,8 +1,19 @@
+from typing import Any
 from utils.watsonx_client import generate
 
-def run_behavior_coach(diagnosis_summary: str) -> str:
+
+def run_behavior_coach(diagnosis_summary: str, profile: dict[str, Any] | None = None) -> str:
+    prefs = []
+    if profile:
+        if profile.get("activity_level"):
+            prefs.append(f"Activity level: {profile['activity_level']}")
+        if profile.get("health_notes"):
+            prefs.append(f"Dietary/health notes: {profile['health_notes']}")
+    pref_line = f"\nPersonal Preferences: {'; '.join(prefs)}\n" if prefs else "\n"
+
     prompt = f"""
-Given the diagnosis summary: {diagnosis_summary}, create a daily health plan.
+Given the diagnosis summary: {diagnosis_summary}{pref_line}
+Create a daily health plan based on the summary above.
 
 Plan should include checklist items for:
 - Diet
@@ -13,10 +24,10 @@ Plan should include checklist items for:
 Return in this format:
 {{
   "daily_plan": [
-    "Eat 3 servings of vegetables",
-    "30-minute brisk walk",
-    "Sleep 7-8 hours",
-    "5 minutes deep breathing"
+    "Diet: Eat 3 servings of vegetables",
+    "Exercise: 30-minute brisk walk",
+    "Sleep: Sleep 7-8 hours",
+    "Stress reduction: 5 minutes deep breathing"
   ]
 }}
 Return only the JSON.

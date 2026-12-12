@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "a576d60b",
+    "timestamp": "2026-12-12T12:49:51.629408+00:00",
+    "user_input": "I have had a dull headache behind my eyes and neck stiffness for 2 days after long screen sessions.",
+    "profile": {
+      "age_group": "",
+      "activity_level": "Moderate",
+      "wake_time": "07:30",
+      "bed_time": "22:30",
+      "health_notes": ""
+    },
+    "symptoms": "{\n  \"symptoms\": [\n    \"I have had a dull headache behind my eyes\",\n    \"neck stiffness for 2 days after long screen sessions\"\n  ],\n  \"duration\": \"for 2 days\",\n  \"severity\": \"mild\",\n  \"follow_up_questions\": [\n    \"Is the pain localized to one side, around your eyes, or across your forehead?\",\n    \"Are you noticing light sensitivity, dehydration, or long screen sessions?\"\n  ]\n}",
+    "diagnosis": "{\n  \"conditions\": [\n    \"Tension-type headache from stress or neck/shoulder tightness\",\n    \"Digital eye strain from prolonged screen exposure\",\n    \"Mild dehydration or skipped meals\"\n  ],\n  \"advice\": \"Hydrate steadily, follow the 20-20-20 screen break rule, and rest your neck and eyes in a dimly lit room. Consult a doctor if headaches become frequent, sudden, or interfere with daily life.\"\n}",
+    "plan": "{\n  \"daily_plan\": [\n    \"Diet: Drink 8 glasses of water, eat regular protein-rich meals, and limit excess caffeine\",\n    \"Exercise: 20-minute outdoor walk and gentle posture stretches\",\n    \"Sleep: Dim screens 60 minutes before bed and rest in a quiet room for 7\\u20138 hours\",\n    \"Stress reduction: Take 20-20-20 eye breaks every hour plus 5 minutes of neck/shoulder release\"\n  ]\n}",
+    "schedule": "{\n  \"schedule\": [\n    \"07:45 AM - Hydrate with a full glass of water and get 10 minutes of daylight\",\n    \"08:45 AM - Balanced, nourishing breakfast aligned with your health plan\",\n    \"11:00 AM - Mid-morning hydration, posture reset, and 5-minute breathing pause\",\n    \"01:45 PM - Nutrient-dense lunch with vegetables and steady hydration\",\n    \"04:30 PM - Gentle outdoor walk and light stretching session\",\n    \"07:15 PM - Light, easy-to-digest dinner and caffeine-free herbal tea\",\n    \"09:45 PM - Wind down: dim lights, put away screens, and do 5\\u201310 minutes of deep breathing\",\n    \"10:30 PM - Bedtime for 7\\u20138 hours of restorative sleep\"\n  ]\n}",
+    "feedback": "",
+    "feedback_rating": "",
+    "reflection": null
+  }
+]
